@@ -176,7 +176,8 @@ class Stats:
         self.raw = raw
         self.fetched = parse_time(raw["fetched"])
         self.all_commits = [(parse_time(c["at"]), c["repo"]) for c in raw["commits"]]
-        self.commits = [(t, repo) for t, repo in self.all_commits if repo]  # public ones
+        # public commits, minus the ones to this profile repo
+        self.commits = [(t, repo) for t, repo in self.all_commits if repo and repo != f"{USER}/{USER}"]
         offsets = Counter(t.utcoffset() for t, _ in self.all_commits)
         self.tz = timezone(offsets.most_common(1)[0][0] if offsets else timedelta(0))
         self.now = self.fetched.astimezone(self.tz)
@@ -778,6 +779,8 @@ def recent_activity(st, limit=8):
     for e in st.raw["events"]:
         when = parse_time(e["at"]).astimezone(st.tz)
         repo = e["repo"]
+        if repo == f"{USER}/{USER}":
+            continue
         short = repo.split("/")[-1] if repo.startswith(f"{USER}/") else repo
         link = f"https://github.com/{repo}"
         key = (e["type"], repo, e.get("number"))
