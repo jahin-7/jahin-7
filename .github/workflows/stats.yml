@@ -1,0 +1,52 @@
+name: Refresh profile stats
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache fonts
+        uses: actions/cache@v4
+        with:
+          path: tools/fonts
+          key: fonts-${{ hashFiles('tools/build.py') }}
+          restore-keys: fonts-
+
+      - run: pip install fonttools uharfbuzz
+
+      - name: Draw stats
+        run: python tools/build.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # optional: a read-only token that can see private repos adds their commit times to the punch card
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "Refresh stats"
+            git push
+          fi
