@@ -4,7 +4,7 @@
 
 <p>
 <!-- cards:start -->
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="648 contributions in the last 12 months. Current streak 5 days, longest 9 days. Private repos: 492, Commits: 112, Pull requests: 27, Issues: 10, Reviews and new repos: 7." src="assets/contributions-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="650 contributions in the last 12 months. Current streak 5 days, longest 9 days. Private repos: 492, Commits: 113, Pull requests: 27, Issues: 10, Reviews and new repos: 8." src="assets/contributions-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/punchcard-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/punchcard-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/punchcard-dark.svg"><img alt="When I commit: mostly 1 pm to 5 pm, busiest on sundays, from 100 commits in the last 12 months (local time)." src="assets/punchcard-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/languages-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/languages-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages across my public repos by code size: TypeScript 27.6%, Python 26.8%, PHP 20.5%, Kotlin 11.6%, CSS 8.8%, Other 4.6%. Notebooks are left out." src="assets/languages-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/lately-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/lately-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="77 public commits in the last 30 days, mostly in airwindow-bd (15), loadshift (12), faultlens (11)." src="assets/lately-light.svg" width="49%"></picture>
@@ -35,5 +35,5 @@
 **Data and ML** pandas, scikit-learn, LightGBM, PyTorch, Hugging Face, Ollama
 
 <!-- updated:start -->
-<sub>Updated Dec 6, 21:56 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
+<sub>Updated Dec 6, 23:21 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
 <!-- updated:end -->
