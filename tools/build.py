@@ -54,12 +54,14 @@ LIGHT = dict(
     grid="#eaeef2", base="#c8d1da", fill="#f6f8fa", accent="#1f883d", other="#8c959f",
     levels=["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"],
     series=["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"],
+    merged="#8250df", open="#1a7f37", closed="#d1242f",
 )
 DARK = dict(
     name="dark", page="#0d1117", ink="#f0f6fc", ink2="#9198a1", muted="#848d97", hair="#3d444d",
     grid="#21262d", base="#3d444d", fill="#151b23", accent="#3fb950", other="#6e7781",
     levels=["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"],
     series=["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181"],
+    merged="#a371f7", open="#3fb950", closed="#f85149",
 )
 
 EASE = "cubic-bezier(.2,.75,.2,1)"
@@ -98,6 +100,52 @@ query($login: String!) {
     }
   }
 }"""
+
+
+MONTH = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      restrictedContributionsCount
+      commitContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner isPrivate } contributions { totalCount } }
+      pullRequestContributionsByRepository(maxRepositories: 100) {
+        repository { nameWithOwner isPrivate } contributions(first: 100) { totalCount nodes { pullRequest { state } } } }
+      issueContributionsByRepository(maxRepositories: 100) {
+        repository { nameWithOwner isPrivate } contributions(first: 100) { totalCount nodes { issue { state } } } }
+      pullRequestReviewContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner isPrivate } contributions { totalCount } }
+      repositoryContributions(first: 100) { nodes { repository { nameWithOwner isPrivate } } }
+    }
+  }
+}"""
+
+
+def fetch_month(tok, start, end):
+    """What GitHub's "Contribution activity" timeline shows for one month. Private repo names are dropped."""
+    out = request(f"{API}/graphql", tok, {"query": MONTH, "variables": {
+        "login": USER, "from": start.isoformat(), "to": end.isoformat()}})
+    if "errors" in out:
+        raise RuntimeError(out["errors"])
+    c = out["data"]["user"]["contributionsCollection"]
+
+    def rows(items, kind=None):
+        found = []
+        for item in items:
+            repo = item["repository"]
+            row = {"repo": None if repo["isPrivate"] else repo["nameWithOwner"], "count": item["contributions"]["totalCount"]}
+            if kind:
+                row["states"] = dict(Counter(n[kind]["state"] for n in item["contributions"]["nodes"]))
+            found.append(row)
+        return found
+
+    return {
+        "start": start.date().isoformat(), "private": c["restrictedContributionsCount"],
+        "commits": rows(c["commitContributionsByRepository"]),
+        "prs": rows(c["pullRequestContributionsByRepository"], "pullRequest"),
+        "issues": rows(c["issueContributionsByRepository"], "issue"),
+        "reviews": rows(c["pullRequestReviewContributionsByRepository"]),
+        "created": [None if n["repository"]["isPrivate"] else n["repository"]["nameWithOwner"]
+                    for n in c["repositoryContributions"]["nodes"]],
+    }
 
 
 def fetch():
@@ -148,8 +196,13 @@ def fetch():
             item.update(title=p["release"]["tag_name"], url=p["release"]["html_url"])
         events.append(item)
 
+    this_month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    last_month = (this_month - timedelta(days=1)).replace(day=1)
+    months = [fetch_month(tok, this_month, now), fetch_month(tok, last_month, this_month)]
+
     return {
         "fetched": now.isoformat(timespec="seconds"),
+        "months": months,
         "calendar": [{"date": d["date"], "count": d["contributionCount"], "level": LEVELS.index(d["contributionLevel"])}
                      for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]],
         "totals": {
@@ -167,6 +220,22 @@ def fetch():
 
 def parse_time(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def summarize_month(m):
+    skip = f"{USER}/{USER}"
+
+    def public(rows):
+        return sorted((r for r in rows if r["repo"] and r["repo"] != skip), key=lambda r: -r["count"])
+
+    kinds = ("commits", "prs", "issues", "reviews")
+    out = {k: public(m[k]) for k in kinds}
+    out["start"] = date.fromisoformat(m["start"])
+    out["created"] = [r for r in m["created"] if r and r != skip]
+    out["private"] = (m["private"] + sum(r["count"] for k in kinds for r in m[k] if r["repo"] is None)
+                      + sum(1 for r in m["created"] if r is None))
+    out["public"] = sum(r["count"] for k in kinds for r in out[k]) + len(out["created"])
+    return out
 
 
 class Stats:
@@ -227,6 +296,14 @@ class Stats:
         self.last_push = (last[0].astimezone(self.tz), last[1]) if last else None
         times = [parse_time(e["at"]) for e in raw["events"]] + [t for t, _ in self.commits]
         self.last_active = max(times).astimezone(self.tz) if times else None
+
+        per_month = Counter()
+        for day in cal:
+            per_month[day["date"][:7]] += day["count"]
+        self.per_month = [(date.fromisoformat(k + "-01"), per_month[k]) for k in sorted(per_month)[-12:]]
+        months = [summarize_month(m) for m in raw.get("months", [])]
+        # early in a month there's little to show, so fall back to the month before
+        self.month = months[0] if months and (months[0]["public"] >= 5 or len(months) == 1) else (months[1] if months else None)
 
     def hour_label(self, h):
         h %= 24
@@ -690,6 +767,172 @@ def lately(t, st):
     return d
 
 
+def short(repo):
+    return repo.split("/")[-1] if repo.startswith(f"{USER}/") else repo
+
+
+def plural(n, word, many=None):
+    return f"{n} {word if n == 1 else many or word + 's'}"
+
+
+def icon(kind, cx, cy, color):
+    s = f'stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    c = lambda x, y, r, extra=s: f'<circle cx="{num(x)}" cy="{num(y)}" r="{r}" {extra}/>'
+    if kind == "commit":
+        return c(cx, cy, 3) + f'<path d="M{num(cx - 7)} {num(cy)}H{num(cx - 3)}M{num(cx + 3)} {num(cy)}H{num(cx + 7)}" {s}/>'
+    if kind == "pr":
+        return (c(cx - 3.5, cy - 4.5, 1.8) + c(cx - 3.5, cy + 4.5, 1.8) + c(cx + 3.5, cy + 4.5, 1.8)
+                + f'<path d="M{num(cx - 3.5)} {num(cy - 2.7)}V{num(cy + 2.7)}M{num(cx + 3.5)} {num(cy + 2.7)}V{num(cy - 1.5)}'
+                  f'Q{num(cx + 3.5)} {num(cy - 4.5)} {num(cx + 0.5)} {num(cy - 4.5)}" {s}/>')
+    if kind == "issue":
+        return c(cx, cy, 5.5) + c(cx, cy, 1.3, f'fill="{color}"')
+    if kind == "review":
+        return (f'<path d="M{num(cx - 6.5)} {num(cy)}Q{num(cx)} {num(cy - 6.5)} {num(cx + 6.5)} {num(cy)}'
+                f'Q{num(cx)} {num(cy + 6.5)} {num(cx - 6.5)} {num(cy)}Z" {s}/>' + c(cx, cy, 1.8, f'fill="{color}"'))
+    return (f'<rect x="{num(cx - 4.5)}" y="{num(cy - 1)}" width="9" height="7" rx="1.5" {s}/>'
+            f'<path d="M{num(cx - 2.5)} {num(cy - 1)}V{num(cy - 3.5)}A2.5 2.5 0 0 1 {num(cx + 2.5)} {num(cy - 3.5)}V{num(cy - 1)}" {s}/>')
+
+
+def chip(d, t, x, y, color, label, delay):
+    w = measure("sans", label, 11.5) + 24
+    d.add(f'<g class="fb"{anim(("pop", 0.45, delay))}><path d="{rounded_rect(x, y - 13.5, w, 19, 9.5)}" fill="{color}" '
+          f'fill-opacity=".14"/><circle cx="{num(x + 10)}" cy="{num(y - 4)}" r="3.2" fill="{color}"/></g>')
+    d.text("sans", label, x + 17, y, 11.5, t["ink"], attrs=anim(("fade", 0.4, delay + 0.1)))
+    return w
+
+
+def repo_line(rows, width):
+    parts = [f"{short(r['repo'])} {r['count']}" for r in rows]
+    line = ""
+    for i, part in enumerate(parts):
+        trial = f"{line} · {part}" if line else part
+        rest = len(parts) - i - 1
+        if measure("mono", trial + (f" · +{rest} more" if rest else ""), 11) > width:
+            return f"{line} · +{len(parts) - i} more" if line else f"+{len(parts)} repos"
+        line = trial
+    return line
+
+
+def activity(t, st):
+    m = st.month
+    W, H = 840, 352
+    when = m["start"].strftime("%B %Y")
+    n_commits = sum(r["count"] for r in m["commits"])
+    n_prs = sum(r["count"] for r in m["prs"])
+    n_issues = sum(r["count"] for r in m["issues"])
+    n_reviews = sum(r["count"] for r in m["reviews"])
+    alt = (f"Contribution activity, {when}: {plural(n_commits, 'commit')} in {plural(len(m['commits']), 'repository', 'repositories')}, "
+           f"{plural(n_prs, 'pull request')}, {plural(n_issues, 'issue')}, {plural(n_reviews, 'review')}"
+           + (f", plus {m['private']} contributions in private repositories" if m["private"] else "") + ". "
+           + "Contributions per month: " + ", ".join(f"{k.strftime('%b')} {v}" for k, v in st.per_month) + ".")
+    d = Doc(W, H, "Contribution activity", alt)
+    d.add(f'<path class="d" d="{rounded_rect(0.5, 0.5, W - 1, H - 1, 14)}" pathLength="1" stroke="{t["hair"]}"'
+          f'{anim(("draw", 1.4, 0))}/>')
+    d.text("title", "Contribution activity", PAD, 42, 19, t["ink"], attrs=anim(("rise", 0.7, 0.1)))
+    d.text("mono_m", when.upper(), W - PAD, 41, 9.5, t["muted"], anchor="end", tracking=0.8, attrs=anim(("fade", 0.7, 0.3)))
+
+    # left: every contribution, per month, for the last year
+    x0, x1, top, base = PAD, 262, 124, 300
+    d.text("mono_m", "PER MONTH, ALL CONTRIBUTIONS", x0, 84, 9.5, t["muted"], tracking=0.8, attrs=anim(("fade", 0.6, 0.3)),
+           limit=x1)
+    months = st.per_month
+    peak = max((v for _, v in months), default=0) or 1
+    step = (x1 - x0) / max(len(months), 1)
+    bw = min(14, step - 4)
+    d.css.append("@keyframes glow{0%,100%{opacity:1}50%{opacity:.55}}")
+    for i, (start, v) in enumerate(months):
+        cx = x0 + step * (i + 0.5)
+        current = i == len(months) - 1
+        if v:
+            h = (base - top) * v / peak
+            extra = [("glow", 2.4, 2.5, "infinite ease-in-out")] if current else []
+            d.add(f'<path class="fbb" d="{bar(cx - bw / 2, base - h, bw, base, 3)}" '
+                  f'fill="{t["accent"] if current else t["levels"][2]}"{anim(("grow", 0.7, 0.4 + i * 0.05), *extra)}/>')
+            if v == peak or current:
+                d.text("sans_b", str(v), cx, base - h - 6, 10.5, t["ink"], anchor="middle",
+                       attrs=anim(("fade", 0.5, 1 + i * 0.05)))
+        d.text("mono", start.strftime("%b")[0], cx, base + 16, 9.5, t["muted"] if not current else t["ink"], anchor="middle",
+               attrs=anim(("fade", 0.5, 0.4)))
+    d.add(f'<path d="M{x0} {base + 0.5}H{x1}" stroke="{t["base"]}"/>')
+    d.add(f'<path d="M290 72V{H - 24}" stroke="{t["hair"]}"{anim(("fade", 0.8, 0.3))}/>')
+
+    # right: the month as a timeline, like GitHub's own, with the same facts
+    ix, tx, right = 330, 352, W - PAD
+    rows = []  # (kind, headline y)
+    y = 100
+    rows.append(("commit", y))
+    d.text("sans_b", f"{plural(n_commits, 'commit')} in {plural(len(m['commits']), 'repository', 'repositories')}",
+           tx, y, 14, t["ink"], attrs=anim(("rise", 0.6, 0.75)), limit=right)
+    shown = m["commits"][:6]
+    col_w = (right - tx - 24) / 2
+    most = max((r["count"] for r in shown), default=1)
+    # one name column width and one bar scale for both columns, so bar lengths compare
+    name_w = max((measure("mono", short(r["repo"]), 11) for r in shown), default=0) + 10
+    bar_max = max(col_w - name_w - 26, 16)
+    for col in range(2):
+        items = shown[col * 3:col * 3 + 3]
+        if not items:
+            continue
+        cx0 = tx + col * (col_w + 24)
+        for j, r in enumerate(items):
+            ry = y + 25 + j * 19
+            delay = 0.95 + (col * 3 + j) * 0.06
+            d.text("mono", short(r["repo"]), cx0, ry, 11, t["ink2"], attrs=anim(("fade", 0.5, delay)))
+            d.add(f'<path class="fbl" d="{rounded_rect(cx0 + name_w, ry - 8, max(bar_max * r["count"] / most, 3), 8, 2)}" '
+                  f'fill="{t["levels"][3]}"{anim(("growx", 0.6, delay + 0.1))}/>')
+            d.text("sans_b", str(r["count"]), cx0 + col_w, ry, 11.5, t["ink"], anchor="end", attrs=anim(("fade", 0.5, delay + 0.2)))
+    y += 25 + 19 * min(3, max(len(shown[:3]), len(shown[3:6]))) + 20
+
+    for kind, key, noun, states in (("pr", "prs", "pull request", (("MERGED", "merged"), ("OPEN", "open"), ("CLOSED", "closed"))),
+                                    ("issue", "issues", "issue", (("OPEN", "open"), ("CLOSED", "closed")))):
+        items = m[key]
+        if not items:
+            continue
+        total = sum(r["count"] for r in items)
+        rows.append((kind, y))
+        delay = 1.2 + 0.25 * (len(rows) - 2)
+        w = d.text("sans_b", f"{plural(total, noun)} in {plural(len(items), 'repository', 'repositories')}", tx, y, 14,
+                   t["ink"], attrs=anim(("rise", 0.6, delay)), limit=right)
+        cx = tx + w + 12
+        counts = Counter()
+        for r in items:
+            counts.update(r.get("states", {}))
+        for state, label in states:
+            if counts[state]:
+                cx += chip(d, t, cx, y, t[label], f"{counts[state]} {label}", delay + 0.2) + 6
+        d.text("mono", repo_line(items, right - tx), tx, y + 21, 11, t["muted"], attrs=anim(("fade", 0.5, delay + 0.2)),
+               limit=right)
+        y += 52
+
+    extra = []
+    if n_reviews:
+        extra.append(f"Reviewed {plural(n_reviews, 'pull request')} in " + ", ".join(short(r["repo"]) for r in m["reviews"][:3]))
+    if m["created"]:
+        extra.append(f"Created {plural(len(m['created']), 'repository', 'repositories')}: " + ", ".join(short(r) for r in m["created"][:3]))
+    if extra:
+        rows.append(("review", y))
+        d.text("sans", "  ·  ".join(extra), tx, y, 12.5, t["ink2"], attrs=anim(("rise", 0.6, 1.7)), limit=right)
+        y += 30
+    if m["private"]:
+        rows.append(("lock", y))
+        d.text("sans", f"{m['private']} more contributions in private repositories", tx, y, 12.5, t["muted"],
+               attrs=anim(("rise", 0.6, 1.9)), limit=right)
+
+    # the timeline: a line, a dot that walks down it, and an icon per row
+    y0, y1 = rows[0][1] - 4.5, rows[-1][1] - 4.5
+    d.add(f'<path class="d" d="M{ix} {num(y0)}V{num(y1)}" pathLength="1" stroke="{t["hair"]}" stroke-width="1.5"'
+          f'{anim(("draw", 1.4, 0.6, "both linear"))}/>')
+    d.css.append(f"@keyframes walk{{0%{{opacity:0;transform:none}}8%{{opacity:1}}45%{{opacity:1;transform:translateY({num(y1 - y0)}px)}}"
+                 f"52%,100%{{opacity:0;transform:translateY({num(y1 - y0)}px)}}}}")
+    d.add(f'<circle class="loop" cx="{ix}" cy="{num(y0)}" r="2.6" fill="{t["accent"]}" opacity="0"'
+          f'{anim(("walk", 6, 3, "infinite ease-in-out"))}/>')
+    for i, (kind, ry) in enumerate(rows):
+        cy = ry - 4.5
+        d.add(f'<g class="fb"{anim(("pop", 0.5, 0.65 + i * 0.25))}><circle cx="{ix}" cy="{num(cy)}" r="12" fill="{t["page"]}" '
+              f'stroke="{t["hair"]}"/>{icon(kind, ix, cy, t["ink2"])}</g>')
+    return d
+
+
 # ---------------------------------------------------------------- phone versions
 # A phone shows each card at ~160px wide, which is too small for the charts, so
 # phones get one big number per card instead.
@@ -723,6 +966,9 @@ def compact_cards(st):
         "punchcard": ("When I'm active", f"{st.hour_label(w0)}-{st.hour_label(w0 + 4)}".replace(" ", ""),
                       f"is when most commits land. Busiest day: {WEEKDAYS[st.busiest_weekday]}"),
         "languages": ("Languages", f"{top_lang[1] * 100:.0f}% {top_lang[0]}", f"of my public code{second}"),
+        "activity": ("Contribution activity", plural(sum(r["count"] for r in st.month["commits"]), "commit"),
+                     f"in {st.month['start'].strftime('%B')}, plus {plural(sum(r['count'] for r in st.month['prs']), 'PR')} "
+                     f"and {plural(sum(r['count'] for r in st.month['issues']), 'issue')}"),
         "lately": ("Lately", f"{sum(st.daily)} commits",
                    f"in the last 30 days, mostly in {top_repo}" if top_repo else "in the last 30 days"),
     }
@@ -839,6 +1085,7 @@ def fill_readme(alts, st):
     blocks = {
         "header": picture("header", alts["header"], "100%"),
         "cards": "\n".join(picture(n, alts[n], "49%") for n in CARDS),
+        "activity": picture("activity", alts["activity"], "100%"),
         "recent": recent_activity(st),
         "updated": (f"<sub>Updated {st.day_label(st.today)}, {st.now.strftime('%H:%M')} ({st.offset_label()}) "
                     f'by a GitHub Action. Drawn by <a href="https://github.com/{USER}/{USER}/blob/main/tools/build.py">'
@@ -865,6 +1112,7 @@ def main():
     builders = {"header": lambda t: header(t, st), "header-compact": lambda t: compact_header(t, st)}
     for name, fn in zip(CARDS, (contributions, punchcard, languages, lately)):
         builders[name] = lambda t, fn=fn: fn(t, st)
+    builders["activity"] = lambda t: activity(t, st)
     for name, (title, hero, caption) in compact_cards(st).items():
         builders[f"{name}-compact"] = lambda t, a=(title, hero, caption): compact(t, *a, f"{a[0]}: {a[1]} {a[2]}")
     for key, (title, note) in SECTIONS.items():

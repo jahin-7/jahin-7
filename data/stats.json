@@ -1,5 +1,172 @@
 {
- "fetched": "2026-12-06T17:23:58+00:00",
+ "fetched": "2026-12-06T17:30:17+00:00",
+ "months": [
+  {
+   "start": "2026-12-01",
+   "private": 67,
+   "commits": [
+    {
+     "repo": "jahin-7/loadshift",
+     "count": 12
+    },
+    {
+     "repo": "jahin-7/thriftx-ecommerce-shop",
+     "count": 10
+    },
+    {
+     "repo": "jahin-7/FloodTrack",
+     "count": 8
+    },
+    {
+     "repo": "jahin-7/faultlens",
+     "count": 8
+    },
+    {
+     "repo": "jahin-7/java-pong-game",
+     "count": 6
+    },
+    {
+     "repo": "jahin-7/PhysicsMate",
+     "count": 6
+    },
+    {
+     "repo": "jahin-7/bartaguard",
+     "count": 4
+    },
+    {
+     "repo": "jahin-7/airwindow-bd",
+     "count": 4
+    },
+    {
+     "repo": "jahin-7/jahin-7",
+     "count": 3
+    }
+   ],
+   "prs": [
+    {
+     "repo": "jahin-7/loadshift",
+     "count": 6,
+     "states": {
+      "MERGED": 6
+     }
+    },
+    {
+     "repo": "jahin-7/thriftx-ecommerce-shop",
+     "count": 5,
+     "states": {
+      "MERGED": 5
+     }
+    },
+    {
+     "repo": "jahin-7/FloodTrack",
+     "count": 4,
+     "states": {
+      "MERGED": 4
+     }
+    },
+    {
+     "repo": "jahin-7/java-pong-game",
+     "count": 3,
+     "states": {
+      "MERGED": 3
+     }
+    },
+    {
+     "repo": "jahin-7/PhysicsMate",
+     "count": 3,
+     "states": {
+      "MERGED": 3
+     }
+    },
+    {
+     "repo": "jahin-7/bartaguard",
+     "count": 2,
+     "states": {
+      "MERGED": 2
+     }
+    },
+    {
+     "repo": "jahin-7/airwindow-bd",
+     "count": 2,
+     "states": {
+      "MERGED": 2
+     }
+    }
+   ],
+   "issues": [
+    {
+     "repo": "jahin-7/loadshift",
+     "count": 3,
+     "states": {
+      "CLOSED": 3
+     }
+    },
+    {
+     "repo": "jahin-7/thriftx-ecommerce-shop",
+     "count": 3,
+     "states": {
+      "CLOSED": 3
+     }
+    },
+    {
+     "repo": "jahin-7/FloodTrack",
+     "count": 2,
+     "states": {
+      "CLOSED": 2
+     }
+    },
+    {
+     "repo": "jahin-7/java-pong-game",
+     "count": 1,
+     "states": {
+      "CLOSED": 1
+     }
+    },
+    {
+     "repo": "jahin-7/PhysicsMate",
+     "count": 1,
+     "states": {
+      "CLOSED": 1
+     }
+    }
+   ],
+   "reviews": [
+    {
+     "repo": "expressjs/multer",
+     "count": 1
+    }
+   ],
+   "created": [
+    "jahin-7/jahin-7"
+   ]
+  },
+  {
+   "start": "2026-11-01",
+   "private": 43,
+   "commits": [
+    {
+     "repo": "jahin-7/bartaguard",
+     "count": 15
+    },
+    {
+     "repo": "jahin-7/airwindow-bd",
+     "count": 11
+    },
+    {
+     "repo": "jahin-7/faultlens",
+     "count": 3
+    }
+   ],
+   "prs": [],
+   "issues": [],
+   "reviews": [],
+   "created": [
+    "jahin-7/bartaguard",
+    "jahin-7/airwindow-bd",
+    "jahin-7/faultlens"
+   ]
+  }
+ ],
  "calendar": [
   {
    "date": "2025-12-07",
@@ -1573,12 +1740,12 @@
   },
   {
    "date": "2026-10-17",
-   "count": 1,
-   "level": 1
+   "count": 0,
+   "level": 0
   },
   {
    "date": "2026-10-18",
-   "count": 19,
+   "count": 20,
    "level": 1
   },
   {
@@ -1638,12 +1805,12 @@
   },
   {
    "date": "2026-10-30",
-   "count": 8,
+   "count": 7,
    "level": 1
   },
   {
    "date": "2026-10-31",
-   "count": 25,
+   "count": 26,
    "level": 2
   },
   {
@@ -1837,6 +2004,10 @@
   "private": 492
  },
  "commits": [
+  {
+   "at": "2026-12-06T23:23:45.000+06:00",
+   "repo": "jahin-7/jahin-7"
+  },
   {
    "at": "2026-12-06T23:22:35.000+06:00",
    "repo": "jahin-7/jahin-7"
