@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-06T17:30:17+00:00",
+ "fetched": "2026-12-06T17:31:57+00:00",
  "months": [
   {
    "start": "2026-12-01",
@@ -30,16 +30,16 @@
      "count": 6
     },
     {
+     "repo": "jahin-7/jahin-7",
+     "count": 4
+    },
+    {
      "repo": "jahin-7/bartaguard",
      "count": 4
     },
     {
      "repo": "jahin-7/airwindow-bd",
      "count": 4
-    },
-    {
-     "repo": "jahin-7/jahin-7",
-     "count": 3
     }
    ],
    "prs": [
@@ -1740,12 +1740,12 @@
   },
   {
    "date": "2026-10-17",
-   "count": 0,
-   "level": 0
+   "count": 1,
+   "level": 1
   },
   {
    "date": "2026-10-18",
-   "count": 20,
+   "count": 19,
    "level": 1
   },
   {
@@ -1805,12 +1805,12 @@
   },
   {
    "date": "2026-10-30",
-   "count": 7,
+   "count": 8,
    "level": 1
   },
   {
    "date": "2026-10-31",
-   "count": 26,
+   "count": 25,
    "level": 2
   },
   {
@@ -1990,13 +1990,13 @@
   },
   {
    "date": "2026-12-06",
-   "count": 91,
+   "count": 92,
    "level": 4
   }
  ],
  "totals": {
-  "all": 652,
-  "commits": 115,
+  "all": 653,
+  "commits": 116,
   "prs": 27,
   "issues": 10,
   "reviews": 1,
