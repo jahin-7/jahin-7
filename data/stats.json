@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-06T17:31:57+00:00",
+ "fetched": "2026-12-07T00:24:41+00:00",
  "months": [
   {
    "start": "2026-12-01",
@@ -91,6 +91,13 @@
      "states": {
       "MERGED": 2
      }
+    },
+    {
+     "repo": "phpmyadmin/phpmyadmin",
+     "count": 1,
+     "states": {
+      "OPEN": 1
+     }
     }
    ],
    "issues": [
@@ -137,6 +144,7 @@
     }
    ],
    "created": [
+    "jahin-7/phpmyadmin",
     "jahin-7/jahin-7"
    ]
   },
@@ -1695,8 +1703,8 @@
   },
   {
    "date": "2026-10-08",
-   "count": 1,
-   "level": 1
+   "count": 0,
+   "level": 0
   },
   {
    "date": "2026-10-09",
@@ -1990,20 +1998,29 @@
   },
   {
    "date": "2026-12-06",
-   "count": 92,
+   "count": 94,
    "level": 4
+  },
+  {
+   "date": "2026-12-07",
+   "count": 0,
+   "level": 0
   }
  ],
  "totals": {
-  "all": 653,
+  "all": 654,
   "commits": 116,
-  "prs": 27,
+  "prs": 28,
   "issues": 10,
   "reviews": 1,
-  "repos": 7,
-  "private": 492
+  "repos": 8,
+  "private": 491
  },
  "commits": [
+  {
+   "at": "2026-12-06T23:31:43.000+06:00",
+   "repo": "jahin-7/jahin-7"
+  },
   {
    "at": "2026-12-06T23:23:45.000+06:00",
    "repo": "jahin-7/jahin-7"
@@ -2431,6 +2448,114 @@
  },
  "repo_count": 8,
  "events": [
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T17:31:45Z",
+   "repo": "jahin-7/jahin-7",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T10:44:11Z",
+   "repo": "jahin-7/thriftx-ecommerce-shop",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:32:15Z",
+   "repo": "jahin-7/thriftx-ecommerce-shop",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T10:31:57Z",
+   "repo": "jahin-7/thriftx-ecommerce-shop",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:24:14Z",
+   "repo": "jahin-7/java-pong-game",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:24:05Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:23:42Z",
+   "repo": "jahin-7/FloodTrack",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T10:22:35Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "CreateEvent",
+   "at": "2026-12-06T09:26:03Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T08:56:46Z",
+   "repo": "jahin-7/airwindow-bd",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "CreateEvent",
+   "at": "2026-12-06T08:35:39Z",
+   "repo": "jahin-7/PhysicsMate",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T17:23:47Z",
+   "repo": "jahin-7/jahin-7",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T08:22:52Z",
+   "repo": "jahin-7/airwindow-bd",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "PullRequestEvent",
+   "at": "2026-12-06T17:41:32Z",
+   "repo": "phpmyadmin/phpmyadmin",
+   "action": "opened",
+   "ref_type": null,
+   "number": 20691,
+   "title": "Give the bottom results navigation its own ids",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/pull/20691"
+  },
+  {
+   "type": "ForkEvent",
+   "at": "2026-12-06T17:34:37Z",
+   "repo": "phpmyadmin/phpmyadmin",
+   "action": "forked",
+   "ref_type": null
+  },
   {
    "type": "CreateEvent",
    "at": "2026-12-06T08:35:49Z",
@@ -3232,153 +3357,6 @@
    "number": 3,
    "title": "Add a security policy and point the issue chooser at it",
    "url": "https://github.com/jahin-7/FloodTrack/pull/3"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:35:41Z",
-   "repo": "jahin-7/PhysicsMate",
-   "action": "opened",
-   "ref_type": null,
-   "number": 3,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/PhysicsMate/pull/3"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:35:37Z",
-   "repo": "jahin-7/bartaguard",
-   "action": "opened",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/bartaguard/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:35:32Z",
-   "repo": "jahin-7/airwindow-bd",
-   "action": "opened",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/airwindow-bd/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:23:17Z",
-   "repo": "jahin-7/java-pong-game",
-   "action": "merged",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/java-pong-game/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:23:13Z",
-   "repo": "jahin-7/loadshift",
-   "action": "merged",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/loadshift/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:23:09Z",
-   "repo": "jahin-7/thriftx-ecommerce-shop",
-   "action": "merged",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/thriftx-ecommerce-shop/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:23:04Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/FloodTrack/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:23:00Z",
-   "repo": "jahin-7/PhysicsMate",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/PhysicsMate/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:22:55Z",
-   "repo": "jahin-7/bartaguard",
-   "action": "merged",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/bartaguard/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:22:51Z",
-   "repo": "jahin-7/airwindow-bd",
-   "action": "merged",
-   "ref_type": null
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:15:36Z",
-   "repo": "jahin-7/java-pong-game",
-   "action": "opened",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/java-pong-game/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:15:33Z",
-   "repo": "jahin-7/loadshift",
-   "action": "opened",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/loadshift/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:15:28Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "opened",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/FloodTrack/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:15:31Z",
-   "repo": "jahin-7/thriftx-ecommerce-shop",
-   "action": "opened",
-   "ref_type": null,
-   "number": 1,
-   "title": "Add MIT licence, contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/thriftx-ecommerce-shop/pull/1"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:15:26Z",
-   "repo": "jahin-7/PhysicsMate",
-   "action": "opened",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add contributing guide, code of conduct and issue/PR templates",
-   "url": "https://github.com/jahin-7/PhysicsMate/pull/2"
   }
  ]
 }
