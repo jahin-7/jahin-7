@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-07T19:56:58+00:00",
+ "fetched": "2026-12-08T11:02:17+00:00",
  "months": [
   {
    "start": "2026-12-01",
@@ -2005,6 +2005,11 @@
    "date": "2026-12-07",
    "count": 0,
    "level": 0
+  },
+  {
+   "date": "2026-12-08",
+   "count": 0,
+   "level": 0
   }
  ],
  "totals": {
@@ -2448,6 +2453,83 @@
  },
  "repo_count": 8,
  "events": [
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:44:28Z",
+   "repo": "jahin-7/thriftx-ecommerce-shop",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:24:10Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "DeleteEvent",
+   "at": "2026-12-06T10:24:02Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T10:22:41Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T09:28:46Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T08:57:12Z",
+   "repo": "jahin-7/java-pong-game",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "PushEvent",
+   "at": "2026-12-06T08:56:54Z",
+   "repo": "jahin-7/PhysicsMate",
+   "action": null,
+   "ref_type": null
+  },
+  {
+   "type": "CreateEvent",
+   "at": "2026-12-06T08:35:54Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "CreateEvent",
+   "at": "2026-12-06T08:35:35Z",
+   "repo": "jahin-7/bartaguard",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "CreateEvent",
+   "at": "2026-12-06T08:15:07Z",
+   "repo": "jahin-7/loadshift",
+   "action": null,
+   "ref_type": "branch"
+  },
+  {
+   "type": "CreateEvent",
+   "at": "2026-12-06T17:21:18Z",
+   "repo": "jahin-7/jahin-7",
+   "action": null,
+   "ref_type": "branch"
+  },
   {
    "type": "DeleteEvent",
    "at": "2026-12-06T10:24:20Z",
@@ -3226,116 +3308,6 @@
    "number": 6,
    "title": "Colab/Kaggle runbooks start from a ZIP that isn't in the repo",
    "url": "https://github.com/jahin-7/FloodTrack/issues/6"
-  },
-  {
-   "type": "IssuesEvent",
-   "at": "2026-12-06T09:15:01Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "labeled",
-   "ref_type": null,
-   "number": 6,
-   "title": "Colab/Kaggle runbooks start from a ZIP that isn't in the repo",
-   "url": "https://github.com/jahin-7/FloodTrack/issues/6"
-  },
-  {
-   "type": "IssuesEvent",
-   "at": "2026-12-06T09:15:01Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "opened",
-   "ref_type": null,
-   "number": 6,
-   "title": "Colab/Kaggle runbooks start from a ZIP that isn't in the repo",
-   "url": "https://github.com/jahin-7/FloodTrack/issues/6"
-  },
-  {
-   "type": "IssuesEvent",
-   "at": "2026-12-06T08:57:17Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "closed",
-   "ref_type": null,
-   "number": 4,
-   "title": "CI, quick start and the new dashboard all fail because the project is nested in FloodTrack_B_Complete/",
-   "url": "https://github.com/jahin-7/FloodTrack/issues/4"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:57:15Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "merged",
-   "ref_type": null,
-   "number": 5,
-   "title": "Move the project out of FloodTrack_B_Complete/ to the repo root",
-   "url": "https://github.com/jahin-7/FloodTrack/pull/5"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:57:11Z",
-   "repo": "jahin-7/java-pong-game",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/java-pong-game/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:57:07Z",
-   "repo": "jahin-7/loadshift",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/loadshift/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:57:02Z",
-   "repo": "jahin-7/thriftx-ecommerce-shop",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/thriftx-ecommerce-shop/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:56:58Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "merged",
-   "ref_type": null,
-   "number": 3,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/FloodTrack/pull/3"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:56:53Z",
-   "repo": "jahin-7/PhysicsMate",
-   "action": "merged",
-   "ref_type": null,
-   "number": 3,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/PhysicsMate/pull/3"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:56:49Z",
-   "repo": "jahin-7/bartaguard",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/bartaguard/pull/2"
-  },
-  {
-   "type": "PullRequestEvent",
-   "at": "2026-12-06T08:56:45Z",
-   "repo": "jahin-7/airwindow-bd",
-   "action": "merged",
-   "ref_type": null,
-   "number": 2,
-   "title": "Add a security policy and point the issue chooser at it",
-   "url": "https://github.com/jahin-7/airwindow-bd/pull/2"
   }
  ]
 }
