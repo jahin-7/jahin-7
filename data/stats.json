@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T14:11:59+00:00",
+ "fetched": "2026-12-16T08:43:04+00:00",
  "months": [
   {
    "start": "2026-12-01",
@@ -150,8 +150,12 @@
   },
   {
    "start": "2026-11-01",
-   "private": 43,
+   "private": 22,
    "commits": [
+    {
+     "repo": "jahin-7/netshield",
+     "count": 20
+    },
     {
      "repo": "jahin-7/bartaguard",
      "count": 15
@@ -169,6 +173,7 @@
    "issues": [],
    "reviews": [],
    "created": [
+    "jahin-7/netshield",
     "jahin-7/bartaguard",
     "jahin-7/airwindow-bd",
     "jahin-7/faultlens"
@@ -2010,16 +2015,21 @@
    "date": "2026-12-15",
    "count": 0,
    "level": 0
+  },
+  {
+   "date": "2026-12-16",
+   "count": 0,
+   "level": 0
   }
  ],
  "totals": {
   "all": 658,
-  "commits": 117,
+  "commits": 137,
   "prs": 28,
   "issues": 10,
   "reviews": 1,
-  "repos": 8,
-  "private": 494
+  "repos": 9,
+  "private": 473
  },
  "commits": [
   {
@@ -2275,6 +2285,86 @@
    "repo": "jahin-7/faultlens"
   },
   {
+   "at": "2026-11-28T14:35:16.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-28T00:35:42.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T16:35:01.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T15:52:35.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T15:43:31.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T15:31:41.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T13:47:16.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T13:19:13.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T11:38:38.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T11:17:03.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T11:03:36.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-27T11:03:03.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T19:48:59.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T19:14:23.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T19:01:31.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T18:47:03.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T18:33:42.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T18:04:42.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T17:55:04.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
+   "at": "2026-11-26T17:47:34.000+06:00",
+   "repo": "jahin-7/netshield"
+  },
+  {
    "at": "2026-11-26T15:07:03.000+06:00",
    "repo": "jahin-7/airwindow-bd"
   },
@@ -2444,19 +2534,31 @@
   }
  ],
  "languages": {
-  "TypeScript": 460950,
-  "Python": 447123,
+  "Go": 871063,
+  "TypeScript": 594763,
+  "Python": 456368,
   "PHP": 342310,
   "Jupyter Notebook": 327431,
   "Kotlin": 193319,
-  "CSS": 146116,
+  "CSS": 155647,
+  "Shell": 155182,
   "Swift": 65987,
   "Java": 8876,
+  "HTML": 1548,
   "JavaScript": 1431,
-  "HTML": 1149
+  "Dockerfile": 1148,
+  "Makefile": 830,
+  "C": 359
  },
- "repo_count": 8,
+ "repo_count": 9,
  "events": [
+  {
+   "type": "PublicEvent",
+   "at": "2026-11-28T08:36:27Z",
+   "repo": "jahin-7/netshield",
+   "action": null,
+   "ref_type": null
+  },
   {
    "type": "DeleteEvent",
    "at": "2026-12-06T10:44:28Z",
@@ -3302,16 +3404,6 @@
    "number": 7,
    "title": "Point the Colab and Kaggle runbooks at the repo instead of the old ZIP",
    "url": "https://github.com/jahin-7/FloodTrack/pull/7"
-  },
-  {
-   "type": "IssuesEvent",
-   "at": "2026-12-06T09:15:02Z",
-   "repo": "jahin-7/FloodTrack",
-   "action": "labeled",
-   "ref_type": null,
-   "number": 6,
-   "title": "Colab/Kaggle runbooks start from a ZIP that isn't in the repo",
-   "url": "https://github.com/jahin-7/FloodTrack/issues/6"
   }
  ]
 }
