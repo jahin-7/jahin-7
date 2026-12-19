@@ -1,10 +1,10 @@
 <!-- header:start -->
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/header-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/header-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Rashid Azraf (@jahin-7). I build apps and small ML models for everyday problems, mostly in Bangladesh. Last active dec 9, last push: faultlens." src="assets/header-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/header-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/header-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Rashid Azraf (@jahin-7). I build apps and small ML models for everyday problems, mostly in Bangladesh. Last active dec 9, 2-day streak, last push: faultlens." src="assets/header-light.svg" width="100%"></picture>
 <!-- header:end -->
 
 <p>
 <!-- cards:start -->
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="669 contributions in the last 12 months. Current streak 1 days, longest 9 days. Private repos: 505, Commits: 117, Pull requests: 28, Issues: 10, Reviews and new repos: 9." src="assets/contributions-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="678 contributions in the last 12 months. Current streak 2 days, longest 9 days. Private repos: 514, Commits: 117, Pull requests: 28, Issues: 10, Reviews and new repos: 9." src="assets/contributions-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/punchcard-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/punchcard-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/punchcard-dark.svg"><img alt="When I commit: mostly 1 pm to 5 pm, busiest on sundays, from 105 commits in the last 12 months (local time)." src="assets/punchcard-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/languages-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/languages-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages across my public repos by code size: TypeScript 27.6%, Python 26.8%, PHP 20.5%, Kotlin 11.6%, CSS 8.8%, Other 4.6%. Notebooks are left out." src="assets/languages-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/lately-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/lately-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="78 public commits in the last 30 days, mostly in airwindow-bd (15), faultlens (12), loadshift (12)." src="assets/lately-light.svg" width="49%"></picture>
@@ -12,7 +12,7 @@
 </p>
 
 <!-- activity:start -->
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/activity-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/activity-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Contribution activity, December 2026: 59 commits in 8 repositories, 26 pull requests, 10 issues, 1 review, plus 81 contributions in private repositories. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 16, Sep 199, Oct 196, Nov 75, Dec 183." src="assets/activity-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/activity-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/activity-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Contribution activity, December 2026: 59 commits in 8 repositories, 26 pull requests, 10 issues, 1 review, plus 90 contributions in private repositories. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 16, Sep 199, Oct 196, Nov 75, Dec 192." src="assets/activity-light.svg" width="100%"></picture>
 <!-- activity:end -->
 
 <!-- section-recent:start -->
@@ -39,5 +39,5 @@
 **Data and ML** pandas, scikit-learn, LightGBM, PyTorch, Hugging Face, Ollama
 
 <!-- updated:start -->
-<sub>Updated Dec 19, 04:12 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
+<sub>Updated Dec 19, 11:28 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
 <!-- updated:end -->
