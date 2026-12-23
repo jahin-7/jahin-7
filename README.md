@@ -4,7 +4,7 @@
 
 <p>
 <!-- cards:start -->
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="692 contributions in the last 12 months. Current streak 0 days, longest 9 days. Private repos: 485, Commits: 159, Pull requests: 28, Issues: 10, Reviews and new repos: 10." src="assets/contributions-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="734 contributions in the last 12 months. Current streak 1 days, longest 9 days. Private repos: 527, Commits: 159, Pull requests: 28, Issues: 10, Reviews and new repos: 10." src="assets/contributions-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/punchcard-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/punchcard-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/punchcard-dark.svg"><img alt="When I commit: mostly 1 pm to 5 pm, busiest on sundays, from 147 commits in the last 12 months (local time)." src="assets/punchcard-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/languages-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/languages-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages across my public repos by code size: Go 31.0%, TypeScript 20.5%, Python 15.7%, PHP 11.8%, Kotlin 6.7%, Other 14.3%. Notebooks are left out." src="assets/languages-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/lately-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/lately-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="117 public commits in the last 30 days, mostly in netshield (42), airwindow-bd (15), loadshift (12)." src="assets/lately-light.svg" width="49%"></picture>
@@ -12,7 +12,7 @@
 </p>
 
 <!-- activity:start -->
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/activity-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/activity-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Contribution activity, December 2026: 81 commits in 9 repositories, 26 pull requests, 10 issues, 1 review, plus 71 contributions in private repositories. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 16, Sep 199, Oct 207, Nov 75, Dec 195." src="assets/activity-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/activity-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/activity-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Contribution activity, December 2026: 81 commits in 9 repositories, 26 pull requests, 10 issues, 1 review, plus 113 contributions in private repositories. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 16, Sep 199, Oct 207, Nov 75, Dec 237." src="assets/activity-light.svg" width="100%"></picture>
 <!-- activity:end -->
 
 <!-- section-recent:start -->
@@ -39,5 +39,5 @@
 **Data and ML** pandas, scikit-learn, LightGBM, PyTorch, Hugging Face, Ollama
 
 <!-- updated:start -->
-<sub>Updated Dec 23, 12:17 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
+<sub>Updated Dec 23, 20:04 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
 <!-- updated:end -->
