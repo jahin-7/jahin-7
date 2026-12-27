@@ -7,7 +7,7 @@
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/contributions-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/contributions-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img alt="954 contributions in the last 12 months. Current streak 0 days, longest 9 days. Private repos: 747, Commits: 159, Pull requests: 28, Issues: 10, Reviews and new repos: 10." src="assets/contributions-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/punchcard-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/punchcard-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/punchcard-dark.svg"><img alt="When I commit: mostly 1 pm to 5 pm, busiest on sundays, from 147 commits in the last 12 months (local time)." src="assets/punchcard-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/languages-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/languages-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages across my public repos by code size: Go 31.0%, TypeScript 20.5%, Python 15.7%, PHP 11.8%, Kotlin 6.7%, Other 14.3%. Notebooks are left out." src="assets/languages-light.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/lately-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/lately-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="83 public commits in the last 30 days, mostly in netshield (24), loadshift (12), thriftx-ecommerce-shop (10)." src="assets/lately-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/lately-compact-dark.svg"><source media="(max-width: 700px)" srcset="assets/lately-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="81 public commits in the last 30 days, mostly in netshield (22), loadshift (12), thriftx-ecommerce-shop (10)." src="assets/lately-light.svg" width="49%"></picture>
 <!-- cards:end -->
 </p>
 
@@ -39,5 +39,5 @@
 **Data and ML** pandas, scikit-learn, LightGBM, PyTorch, Hugging Face, Ollama
 
 <!-- updated:start -->
-<sub>Updated Dec 27, 19:40 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
+<sub>Updated Dec 28, 04:29 (UTC+6) by a GitHub Action. Drawn by <a href="https://github.com/jahin-7/jahin-7/blob/main/tools/build.py">tools/build.py</a> from my public activity.</sub>
 <!-- updated:end -->
